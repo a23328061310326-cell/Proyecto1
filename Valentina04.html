@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css"/>
+    <link href="https://fonts.googleapis.com/css?family=VT323&display=swap" rel="stylesheet">
+
+    <title>Calculadora [Terminal] - Proyecto Ciberseguridad</title>
+
+    <style>
+        :root {
+            --matrix-green: #00ff41;
+            --dark-bg: #0d0208;
+            --highlight-bg: #00ff411a;
+            --border-color: #00ff4144;
+        }
+
+        body {
+            font-family: 'VT323', monospace; /* Fuente estilo retro-pixel */
+            background-color: var(--dark-bg);
+            color: var(--matrix-green);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 20px;
+            /* Efecto de líneas de escaneo */
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(0, 255, 65, 0.1) 1px, rgba(0, 255, 65, 0.1) 2px);
+            animation: text-flicker 0.01s infinite;
+        }
+
+        /* Animación de parpadeo para darle un toque de monitor antiguo */
+        @keyframes text-flicker {
+            from { text-shadow: 1px 0 0 red, 0 0 10px var(--matrix-green); }
+            to { text-shadow: -1px 0 0 blue, 0 0 10px var(--matrix-green); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px var(--matrix-green);
+        }
+
+        .header h2 {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--matrix-green);
+            font-size: 1.2rem;
+            text-decoration: none;
+            border: 1px solid var(--border-color);
+            padding: 8px 15px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .btn-back:hover {
+            background-color: var(--highlight-bg);
+            color: white;
+            text-decoration: none;
+        }
+
+        .calc-container {
+            max-width: 360px;
+            padding: 25px;
+            background: #00000099; /* Fondo negro semi-transparente */
+            border: 1px solid var(--border-color);
+            box-shadow: 0 0 25px var(--highlight-bg);
+             animation: fade-in 1s ease-in;
+        }
+        
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .display-container {
+            position: relative;
+        }
+        
+        #ans {
+            width: 100%;
+            height: 60px;
+            text-align: right;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            padding: 15px;
+            background-color: transparent;
+            color: var(--matrix-green);
+            font-family: 'VT323', monospace;
+            text-shadow: 0 0 8px var(--matrix-green);
+            border: none;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        /* Cursor parpadeante */
+        #ans::after {
+            content: '_';
+            animation: blink 1s step-end infinite;
+        }
+        
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .calc-btn {
+            height: 60px;
+            font-size: 1.8rem;
+            border: 1px solid var(--border-color);
+            background-color: transparent;
+            color: var(--matrix-green);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-shadow: 0 0 5px var(--matrix-green);
+        }
+        
+        .calc-btn:hover {
+            background-color: var(--highlight-bg);
+            color: white;
+            box-shadow: 0 0 15px var(--highlight-bg);
+        }
+        
+        .calc-btn:active {
+            transform: translateY(2px);
+            background-color: var(--matrix-green);
+            color: var(--dark-bg);
+            text-shadow: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>[CALCULADORA_]</h2>
+        <a href="index.html" class="btn-back">< VOLVER_AL_MENU</a>
+    </div>
+
+    <div class="calc-container">
+        <div class="display-container">
+            <input type="text" id="ans" readonly>
+        </div>
+        <div class="calc-buttons">
+            <!-- Fila 1 -->
+            <button onclick="Clear()" class="calc-btn">C</button>
+            <button onclick="Backspace()" class="calc-btn"><</button>
+            <button onclick="Solve('/')" class="calc-btn">/</button>
+            <button onclick="Solve('*')" class="calc-btn">x</button>
+
+            <!-- Fila 2 -->
+            <button onclick="Solve('7')" class="calc-btn">7</button>
+            <button onclick="Solve('8')" class="calc-btn">8</button>
+            <button onclick="Solve('9')" class="calc-btn">9</button>
+            <button onclick="Solve('-')" class="calc-btn">-</button>
+
+            <!-- Fila 3 -->
+            <button onclick="Solve('4')" class="calc-btn">4</button>
+            <button onclick="Solve('5')" class="calc-btn">5</button>
+            <button onclick="Solve('6')" class="calc-btn">6</button>
+            <button onclick="Solve('+')" class="calc-btn">+</button>
+
+            <!-- Fila 4 -->
+            <button onclick="Solve('1')" class="calc-btn">1</button>
+            <button onclick="Solve('2')" class="calc-btn">2</button>
+            <button onclick="Solve('3')" class="calc-btn">3</button>
+            <button onclick="Result()" class="calc-btn" style="grid-row: span 2;">=</button>
+
+            <!-- Fila 5 -->
+            <button onclick="Solve('0')" class="calc-btn" style="grid-column: span 2;">0</button>
+            <button onclick="Solve('.')" class="calc-btn">.</button>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById("ans");
+
+        function Solve(val) {
+            if (display.value === "Error") Clear();
+            display.value += val;
+        }
+
+        function Result() {
+            if (!display.value) return;
+            try {
+                // Usar una función segura para evaluar la expresión
+                let result = new Function('return ' + display.value.replace(/x/g, '*'))();
+                if (isNaN(result) || !isFinite(result)) {
+                    throw new Error("Invalid expression");
+                }
+                display.value = result;
+            } catch (e) {
+                display.value = "Error";
+                setTimeout(Clear, 1500); 
+            }
+        }
+
+        function Clear() {
+            display.value = "";
+        }
+
+        function Backspace() {
+            if (display.value === "Error") {
+                Clear();
+            } else {
+                display.value = display.value.slice(0, -1);
+            }
+        }
+
+        // Permitir entrada desde el teclado físico
+        document.addEventListener('keydown', function(event) {
+            const key = event.key;
+            const validKeys = '0123456789./*-+';
+            
+            if (validKeys.includes(key)) {
+                event.preventDefault();
+                Solve(key);
+            } else if (key === 'Enter' || key === '=') {
+                event.preventDefault();
+                Result();
+            } else if (key === 'Backspace') {
+                event.preventDefault();
+                Backspace();
+            } else if (key.toLowerCase() === 'c' || key === 'Escape') {
+                event.preventDefault();
+                Clear();
+            }
+        });
+    </script>
+</body>
+</html>

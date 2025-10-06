@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Dependencias de Bootstrap y jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"/>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    
+    <!-- Google Fonts para un estilo moderno -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <title>VALENTINA CARRIZALES - Portfolio</title>
+
+    <style>
+        :root {
+            --cyber-blue: #0abdc6;
+            --cyber-pink: #f00c7f;
+            --dark-bg: #1a1a2e;
+            --light-text: #e0e0e0;
+            --dark-text: #333;
+        }
+
+        body {
+            /* Fondo oscuro con una imagen temática */
+            background: #f1f1f1 url("https://images.unsplash.com/photo-1550745165-9bc0b252726a?q=80&w=2670&auto=format&fit=crop") no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Roboto', sans-serif;
+            padding-top: 50px; /* Espacio para la barra de navegación fija */
+        }
+
+        /* --- Barra de Navegación --- */
+        .navbar-custom {
+            background-color: rgba(26, 26, 46, 0.9); /* Fondo semi-transparente */
+            backdrop-filter: blur(10px);
+            border: none;
+        }
+        .navbar-custom .navbar-brand {
+            color: var(--cyber-blue);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+        .navbar-custom .navbar-brand:hover {
+            color: white;
+        }
+        .navbar-custom .nav > li > a {
+            color: var(--light-text);
+            font-weight: 500;
+        }
+        .navbar-custom .nav > li > a:hover,
+        .navbar-custom .nav > li > a:focus {
+            background-color: transparent;
+            color: var(--cyber-pink);
+        }
+        .dropdown-menu {
+            background-color: var(--dark-bg);
+            border: 1px solid var(--cyber-pink);
+        }
+        .dropdown-menu > li > a {
+            color: var(--light-text);
+        }
+        .dropdown-menu > li > a:hover {
+            background-color: var(--cyber-pink);
+            color: var(--dark-bg);
+        }
+
+        /* --- Contenedor Principal (Jumbotron) --- */
+        .jumbotron-container {
+            padding: 80px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 50px);
+        }
+        
+        .jumbotron {
+            background-color: rgba(26, 26, 46, 0.85);
+            backdrop-filter: blur(5px);
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--cyber-blue);
+            box-shadow: 0 0 30px rgba(10, 189, 198, 0.3);
+            max-width: 800px;
+            text-align: center;
+            animation: slide-in 1s ease-out;
+        }
+        
+        @keyframes slide-in {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .main-text h1, .main-text h3, .main-text p {
+            color: white;
+            text-shadow: 0 0 10px var(--cyber-pink);
+        }
+        .main-text h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            color: var(--cyber-blue);
+            margin-bottom: 10px;
+        }
+        .main-text h3 {
+            font-size: 1.5rem;
+            color: var(--light-text);
+            margin-bottom: 20px;
+        }
+        .main-text p {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Barra de Navegación Fija en la Parte Superior -->
+    <nav class="navbar navbar-custom navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="index.html">INICIO</a>
+            </div>
+            <div class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <!-- Menú Unidad 1 -->
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button">UNIDAD 1 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="./Valentina01.html">Conceptos</a></li>
+                            <li><a href="./Valentina02.html">Ataques</a></li>
+                            <li><a href="./Valentina03.html">Protección</a></li>
+                            <li><a href="./Valentina04.html">Calculadora</a></li>
+                        </ul>
+                    </li>
+                    <!-- Menú Unidad 2 -->
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button">UNIDAD 2 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="./karime04.html">Conceptos</a></li>
+                            <li><a href="./karime05.html">Ataques</a></li>
+                            <li><a href="./karime06.html">Protección</a></li>
+                        </ul>
+                    </li>
+                    <!-- Menú Unidad 3 -->
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button">UNIDAD 3 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="./karime07.html">Conceptos</a></li>
+                            <li><a href="./karime08.html">Ataques</a></li>
+                            <li><a href="./karime09.html">Protección</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <!-- Botón de Calculadora a la derecha -->
+                <ul class="nav navbar-nav navbar-right">
+                    <li><a href="Valentina04.html">Calculadora</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="jumbotron-container">
+        <div class="jumbotron">
+            <div class="main-text">
+                <h1>VALENTINA CARRIZALES</h1>
+                <h3>Programación 5toA</h3>
+                <p>Construye páginas web.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

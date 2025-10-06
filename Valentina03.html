@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ataques de Ciberseguridad</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            text-align: left;
+        }
+        th, td {
+            border: 1px solid #999;
+            padding: 8px;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        img {
+            width: 120px;
+            height: auto;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Impacto de ataques de ciberseguridad</h2>
+    <table id="tablaAtaques">
+        <thead>
+            <tr>
+                <th>Ataque</th>
+                <th>Descripción</th>
+                <th>Impacto</th>
+                <th>Ejemplo</th>
+                <th>Imagen</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Aquí se insertan las filas con JS -->
+        </tbody>
+    </table>
+
+    <script>
+        // JSON con información de ataques
+        const ataques = [
+            {
+                "ataque": "Phishing",
+                "descripcion": "Engaña al usuario para robar las credenciales mediante correos falsos.",
+                "impacto": "Robo de identidad, pérdida de datos.",
+                "ejemplo": "Correo falso de un banco solicitando datos.",
+                "imagen": "https://www.galdon.com/wp-content/uploads/2021/05/portada-1024x576.png"
+            },
+            {
+                "ataque": "Malware",
+                "descripcion": "Software malicioso que daña o controla el sistema.",
+                "impacto": "Daño de datos y sistemas, robo de información.",
+                "ejemplo": "Un troyano que roba contraseñas.",
+                "imagen": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Malware_example.png"
+            }
+        ];
+
+        // Seleccionamos el <tbody>
+        const cuerpoTabla = document.querySelector("#tablaAtaques tbody");
+
+        // Recorremos el JSON e insertamos filas
+        ataques.forEach(a => {
+            const fila = document.createElement("tr");
+
+            fila.innerHTML = `
+                <td>${a.ataque}</td>
+                <td>${a.descripcion}</td>
+                <td>${a.impacto}</td>
+                <td>${a.ejemplo}</td>
+                <td><img src="${a.imagen}" alt="Imagen de ${a.ataque}"></td>
+            `;
+
+            cuerpoTabla.appendChild(fila);
+        });
+    </script>
+</body>
+</html>
